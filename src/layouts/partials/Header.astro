@@ -3,6 +3,7 @@ import Logo from "@/components/Logo.astro";
 import ThemeSwitcher from "@/components/ThemeSwitcher.astro";
 import config from "@/config/config.json";
 import menu from "@/config/menu.json";
+import { getSinglePage } from "@/lib/contentParser.astro";
 import { IoSearch } from "react-icons/io5";
 
 export interface ChildNavigationLink {
@@ -17,7 +18,13 @@ export interface NavigationLink {
   children?: ChildNavigationLink[];
 }
 
-const { main }: { main: NavigationLink[] } = menu;
+// Resume and About come from src/content/pages. Hide links to pages that are
+// missing or still drafts there, since they are not built.
+const contentPages = ["/resume", "/about"];
+const published = (await getSinglePage("pages")).map(({ id }) => `/${id}`);
+const main = (menu.main as NavigationLink[]).filter(
+  ({ url }) => !contentPages.includes(url) || published.includes(url),
+);
 const { navigation_button, settings } = config;
 const { pathname } = Astro.url;
 ---
@@ -139,7 +146,7 @@ const { pathname } = Astro.url;
           </button>
         )
       }
-      <ThemeSwitcher className="mr-5" />
+      <ThemeSwitcher className="mr-5 lg:mr-0" />
       {
         navigation_button.enable && (
           <a

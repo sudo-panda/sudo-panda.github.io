@@ -1,10 +1,11 @@
 ---
-import BlogCard from "@/components/BlogCard.astro";
+import PostListItem from "@/components/PostListItem.astro";
 import Base from "@/layouts/Base.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import { getTaxonomy } from "@/lib/taxonomyParser.astro";
 import { sortByDate } from "@/lib/utils/sortFunctions";
 import taxonomyFilter from "@/lib/utils/taxonomyFilter";
+import { hashtag } from "@/lib/utils/textConverter";
 import PageHeader from "@/partials/PageHeader.astro";
 
 export async function getStaticPaths() {
@@ -27,18 +28,14 @@ const filterByTags = taxonomyFilter(posts, "tags", tag!);
 const sortedPosts = sortByDate(filterByTags);
 ---
 
-<Base title={tag}>
-  <PageHeader title={tag} />
+<Base title={hashtag(tag!)}>
+  <PageHeader title={hashtag(tag!)} />
   <div class="section-sm pb-0">
     <div class="container">
-      <div class="row">
-        {
-          sortedPosts.map((post) => (
-            <div class="mb-14 md:col-6 lg:col-4">
-              <BlogCard data={post} />
-            </div>
-          ))
-        }
+      <div class="row justify-center">
+        <ul class="lg:col-10">
+          {sortedPosts.map((post) => <PostListItem data={post} />)}
+        </ul>
       </div>
     </div>
   </div>

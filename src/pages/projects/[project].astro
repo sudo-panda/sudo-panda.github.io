@@ -1,0 +1,83 @@
+---
+import ImageMod from "@/components/ImageMod.astro";
+import PostListItem from "@/components/PostListItem.astro";
+import ProjectLinks from "@/components/ProjectLinks.astro";
+import Base from "@/layouts/Base.astro";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import { getProjectPosts } from "@/lib/projectPosts";
+import PageHeader from "@/partials/PageHeader.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const projects = await getSinglePage("projects");
+
+  return projects.map((project) => ({
+    params: { project: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { title, description, image } = project.data;
+const { Content } = await render(project);
+const readme = (await getCollection("readmes")).find(
+  ({ id }) => id === project.id,
+);
+const Readme = readme && (await render(readme)).Content;
+const posts = await getProjectPosts(project.id);
+---
+
+<Base title={title} description={description} image={image}>
+  <PageHeader title={title} />
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="lg:col-10">
+          {
+            image && (
+              <ImageMod
+                class="mb-8 w-full rounded"
+                src={image}
+                alt={title}
+                width={1200}
+                height={500}
+                format="webp"
+              />
+            )
+          }
+          <p class="mb-5 text-lg">{description}</p>
+          <ProjectLinks
+            project={project}
+            labelClass="bg-light dark:bg-darkmode-light"
+          />
+          {
+            project.body?.trim() && (
+              <div class="content mt-10">
+                <Content />
+              </div>
+            )
+          }
+          {
+            Readme && (
+              <div class="content readme mt-10">
+                <Readme />
+              </div>
+            )
+          }
+          {
+            posts.length > 0 && (
+              <>
+                <h2 class="h3 mb-8 mt-14">Posts about this project</h2>
+                <ul>
+                  {posts.map((post) => (
+                    <PostListItem data={post} />
+                  ))}
+                </ul>
+              </>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

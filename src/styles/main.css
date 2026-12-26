@@ -12,6 +12,7 @@
 
 @layer base {
   @import "./base.css";
+  @import "./sections.css";
 }
 
 @layer components {

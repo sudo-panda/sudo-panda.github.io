@@ -61,3 +61,20 @@ blockquote > p {
 button {
   @apply cursor-pointer;
 }
+
+/* lets visitors print /resume or save it as a PDF */
+@media print {
+  header.header,
+  footer,
+  .search-modal,
+  nav[aria-label="Breadcrumb"] {
+    display: none !important;
+  }
+
+  html,
+  body,
+  body * {
+    color: #000 !important;
+    background: none !important;
+  }
+}

@@ -8,6 +8,7 @@ import { defineConfig, fontProviders } from "astro/config";
 import remarkCollapse from "remark-collapse";
 import remarkToc from "remark-toc";
 import sharp from "sharp";
+import catppuccinVivid from "./src/config/catppuccin-vivid.json";
 import config from "./src/config/config.json";
 import theme from "./src/config/theme.json";
 
@@ -50,9 +51,10 @@ const fontsConfig = Object.entries(theme.fonts.font_family)
 
 // https://astro.build/config
 export default defineConfig({
-  site: config.site.base_url ? config.site.base_url : "http://examplesite.com",
+  site: config.site.base_url ? config.site.base_url : "https://sudo-panda.github.io",
   base: config.site.base_path ? config.site.base_path : "/",
   trailingSlash: config.site.trailing_slash ? "always" : "never",
+  redirects: { "/blog": "/" },
   image: { service: sharp() },
   vite: { plugins: [tailwindcss()] },
   fonts: fontsConfig,
@@ -81,6 +83,9 @@ export default defineConfig({
         [remarkCollapse, { test: "Table of contents" }],
       ],
     }),
-    shikiConfig: { theme: "one-dark-pro", wrap: true },
+    shikiConfig: {
+      themes: { light: "catppuccin-latte", dark: catppuccinVivid },
+      wrap: true,
+    },
   },
 });

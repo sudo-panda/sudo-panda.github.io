@@ -8,26 +8,31 @@
   /* === Colors === */
   --color-primary: #121212;
   --color-body: #fff;
-  --color-border: #eaeaea;
-  --color-light: #f6f6f6;
+  --color-border: #dfd1f4;
+  --color-light: #f3edfc;
+  --color-muted: #f6f6f6;
+  --color-muted-border: #eaeaea;
   --color-dark: #040404;
   --color-text: #444444;
   --color-text-dark: #040404;
-  --color-text-light: #717171;
+  --color-text-light: #666666;
 
   /* === Darkmode Colors === */
   --color-darkmode-primary: #fff;
   --color-darkmode-body: #1c1c1c;
-  --color-darkmode-border: #3E3E3E;
-  --color-darkmode-light: #222222;
+  --color-darkmode-border: #473a5c;
+  --color-darkmode-light: #282133;
+  --color-darkmode-muted: #262626;
+  --color-darkmode-muted-border: #3e3e3e;
   --color-darkmode-dark: #fff;
   --color-darkmode-text: #B4AFB6;
   --color-darkmode-text-dark: #fff;
   --color-darkmode-text-light: #B4AFB6;
 
   /* === Font Families === */
-  --font-primary: Heebo, sans-serif;
-  --font-secondary: Signika, sans-serif;
+  --font-primary: Figtree, sans-serif;
+  --font-secondary: Ysabeau, sans-serif;
+  --font-mono: JetBrains Mono, monospace;
 
   /* === Font Sizes === */
   --text-base: 16px;

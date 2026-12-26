@@ -1,0 +1,27 @@
+/*
+ * Section colours for boxes and lines.
+ * Blog (purple) is the site default and is set in src/config/theme.json.
+ */
+[data-section="resume"] {
+  /* green */
+  --color-light: #eaf6ec;
+  --color-border: #d3e8d7;
+  --color-darkmode-light: #1f2b23;
+  --color-darkmode-border: #34483a;
+}
+
+[data-section="projects"] {
+  /* blue */
+  --color-light: #e8f1fc;
+  --color-border: #cbdef5;
+  --color-darkmode-light: #1d2733;
+  --color-darkmode-border: #33465c;
+}
+
+[data-section="about"] {
+  /* plum */
+  --color-light: #f4e7ee;
+  --color-border: #e0c4d3;
+  --color-darkmode-light: #2f1f28;
+  --color-darkmode-border: #543847;
+}

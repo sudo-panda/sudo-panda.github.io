@@ -6,6 +6,9 @@ export const slugify = (content: string) => {
   return slug(content);
 };
 
+// hashtag: "Machine Learning" -> "#machine-learning"
+export const hashtag = (tag: string) => `#${slugify(tag)}`;
+
 // markdownify
 export const markdownify = (content: string, div?: boolean) => {
   return div ? marked.parse(content) : marked.parseInline(content);

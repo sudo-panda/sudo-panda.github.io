@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  // background for the tech labels, so they stand out from what is behind them
+  labelClass: string;
+}
+
+const { project, labelClass } = Astro.props;
+const { title, tech, repo, demo } = project.data;
+---
+
+{
+  tech.length > 0 && (
+    <ul class="mb-4">
+      {tech.map((name) => (
+        <li
+          class:list={[
+            "mr-2 mb-2 inline-block rounded px-2 py-1 text-sm",
+            labelClass,
+          ]}
+        >
+          {name}
+        </li>
+      ))}
+    </ul>
+  )
+}
+<div class="flex items-center gap-3">
+  {
+    repo && (
+      <a
+        class="btn btn-outline-primary btn-sm"
+        href={repo}
+        target="_blank"
+        rel="noopener"
+        aria-label={`${title} source code`}
+      >
+        Code
+      </a>
+    )
+  }
+  {
+    demo && (
+      <a
+        class="btn btn-primary btn-sm"
+        href={demo}
+        target="_blank"
+        rel="noopener"
+        aria-label={`${title} demo`}
+      >
+        Demo
+      </a>
+    )
+  }
+  <slot />
+</div>

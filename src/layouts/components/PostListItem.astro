@@ -1,0 +1,34 @@
+---
+import config from "@/config/config.json";
+import dateFormat from "@/lib/utils/dateFormat";
+import { plainify } from "@/lib/utils/textConverter";
+
+const {
+  summary_length,
+  blog_folder,
+}: { summary_length: number; blog_folder: string } = config.settings;
+const { data } = Astro.props;
+const { title, description, date } = data.data;
+---
+
+<li
+  class="border-b border-border py-7 first:pt-0 last:border-b-0 dark:border-darkmode-border"
+>
+  <div class="mb-2 md:flex md:items-baseline md:justify-between md:gap-6">
+    <h3 class="h4">
+      <a class="hover:underline" href={`/${blog_folder}/${data.id}`}>
+        {title}
+      </a>
+    </h3>
+    {
+      date && (
+        <p class="mt-1 shrink-0 text-sm text-text-light md:mt-0 dark:text-darkmode-text-light">
+          {dateFormat(date)}
+        </p>
+      )
+    }
+  </div>
+  <p>
+    {description || plainify(data.body?.slice(0, Number(summary_length)))}
+  </p>
+</li>

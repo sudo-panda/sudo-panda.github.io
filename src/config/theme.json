@@ -4,22 +4,26 @@
       "theme_color": {
         "primary": "#121212",
         "body": "#fff",
-        "border": "#eaeaea",
-        "light": "#f6f6f6",
+        "border": "#dfd1f4",
+        "light": "#f3edfc",
+        "muted": "#f6f6f6",
+        "muted_border": "#eaeaea",
         "dark": "#040404"
       },
       "text_color": {
         "text": "#444444",
         "text_dark": "#040404",
-        "text_light": "#717171"
+        "text_light": "#666666"
       }
     },
     "darkmode": {
       "theme_color": {
         "primary": "#fff",
         "body": "#1c1c1c",
-        "border": "#3E3E3E",
-        "light": "#222222",
+        "border": "#473a5c",
+        "light": "#282133",
+        "muted": "#262626",
+        "muted_border": "#3e3e3e",
         "dark": "#fff"
       },
       "text_color": {
@@ -31,10 +35,12 @@
   },
   "fonts": {
     "font_family": {
-      "primary": "Heebo:wght@400;600",
+      "primary": "Figtree:wght@400;600",
       "primary_type": "sans-serif",
-      "secondary": "Signika:wght@500;700",
-      "secondary_type": "sans-serif"
+      "secondary": "Ysabeau:wght@600;700",
+      "secondary_type": "sans-serif",
+      "mono": "JetBrains+Mono:wght@400;600",
+      "mono_type": "monospace"
     },
     "font_size": {
       "base": "16",

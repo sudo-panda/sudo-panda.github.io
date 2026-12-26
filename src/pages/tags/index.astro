@@ -1,7 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import { getAllTaxonomy, getTaxonomy } from "@/lib/taxonomyParser.astro";
-import { humanize } from "@/lib/utils/textConverter";
+import { hashtag } from "@/lib/utils/textConverter";
 import PageHeader from "@/partials/PageHeader.astro";
 
 const BLOG_FOLDER = "blog";
@@ -22,9 +22,9 @@ const allTags = await getAllTaxonomy(BLOG_FOLDER, "tags");
               <li class="m-3 inline-block">
                 <a
                   href={`/tags/${tag}`}
-                  class="block rounded bg-light px-4 py-2 text-xl text-text-dark dark:bg-darkmode-light dark:text-darkmode-text-dark"
+                  class="block rounded bg-muted px-4 py-2 text-xl text-text-dark dark:bg-darkmode-muted dark:text-darkmode-text-dark"
                 >
-                  {humanize(tag)}{" "}
+                  {hashtag(tag)}{" "}
                   <span class="ml-2 rounded bg-body px-2 dark:bg-darkmode-body">
                     {count}
                   </span>
