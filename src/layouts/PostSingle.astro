@@ -1,12 +1,13 @@
 ---
 import PostListItem from "@/components/PostListItem.astro";
 import Share from "@/components/Share.astro";
+import Tag from "@/components/Tag.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import { getPostProject } from "@/lib/projectPosts";
 import dateFormat from "@/lib/utils/dateFormat";
 import similarItems from "@/lib/utils/similarItems";
 import { sortByDate } from "@/lib/utils/sortFunctions";
-import { hashtag, markdownify, slugify } from "@/lib/utils/textConverter";
+import { markdownify } from "@/lib/utils/textConverter";
 import { render } from "astro:content";
 import { FaRegClock, FaRegFolder } from "react-icons/fa";
 import ImageMod from "./components/ImageMod.astro";
@@ -66,13 +67,8 @@ const { title, description, image, date, tags } = post.data;
             <ul>
               {
                 tags.map((tag: string) => (
-                  <li class="inline-block">
-                    <a
-                      class="m-1 block rounded bg-muted px-3 py-1 hover:bg-primary hover:text-white dark:bg-darkmode-muted dark:hover:bg-darkmode-primary dark:hover:text-text-dark"
-                      href={`/tags/${slugify(tag)}`}
-                    >
-                      {hashtag(tag)}
-                    </a>
+                  <li class="m-1 inline-block">
+                    <Tag tag={tag} />
                   </li>
                 ))
               }

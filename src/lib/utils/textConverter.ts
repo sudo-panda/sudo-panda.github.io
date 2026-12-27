@@ -1,9 +1,9 @@
 import { slug } from "github-slugger";
 import { marked } from "marked";
 
-// slugify
+// slugify a tag: "C++" -> "cpp" (not "c"), "Node.js" -> "node-js"
 export const slugify = (content: string) => {
-  return slug(content);
+  return slug(content.replace(/\+/g, "p").replace(/(\w)\.(?=\w)/g, "$1-"));
 };
 
 // hashtag: "Machine Learning" -> "#machine-learning"

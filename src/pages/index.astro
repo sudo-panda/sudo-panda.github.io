@@ -2,6 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import { getListPage } from "@/lib/contentParser.astro";
 import BlogList from "@/partials/BlogList.astro";
+import PageHeader from "@/partials/PageHeader.astro";
 
 const { title, meta_title, description, image } = (
   await getListPage("blog", "-index")
@@ -9,11 +10,8 @@ const { title, meta_title, description, image } = (
 ---
 
 <Base meta_title={meta_title} image={image} description={description}>
-  <section class="section pb-0">
-    <div class="container text-center">
-      <h1 class="mb-4">{title}</h1>
-      <p class="text-lg">{description}</p>
-    </div>
-  </section>
+  <PageHeader title={title}>
+    <p class="mt-4 text-lg">{description}</p>
+  </PageHeader>
   <BlogList />
 </Base>

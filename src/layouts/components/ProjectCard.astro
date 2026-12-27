@@ -1,0 +1,50 @@
+---
+import ImageMod from "@/components/ImageMod.astro";
+import ProjectLinks from "@/components/ProjectLinks.astro";
+import { getProjectPosts } from "@/lib/projectPosts";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, description, image } = project.data;
+const posts = await getProjectPosts(project.id);
+---
+
+<!-- the title link covers the whole card, other links sit above it (z-10) -->
+<div
+  class="relative flex h-full flex-col rounded border border-transparent bg-light p-6 transition hover:border-border hover:shadow-[0_0_16px_0_var(--color-border)] dark:bg-darkmode-light dark:hover:border-darkmode-border dark:hover:shadow-[0_0_16px_0_var(--color-darkmode-border)]"
+>
+  {
+    image && (
+      <ImageMod
+        class="mb-6 w-full rounded"
+        src={image}
+        alt={title}
+        width={445}
+        height={230}
+        format="webp"
+      />
+    )
+  }
+  <h2 class="h4 mb-3">
+    <a class="after:absolute after:inset-0" href={`/projects/${project.id}`}>
+      {title}
+    </a>
+  </h2>
+  <p class="mb-4 grow">{description}</p>
+  <ProjectLinks project={project} alignRight>
+    {
+      posts.length > 0 && (
+        <a
+          class="relative z-10 order-first mr-auto text-sm hover:underline"
+          href={`/projects/${project.id}`}
+        >
+          {posts.length} {posts.length === 1 ? "post" : "posts"}
+        </a>
+      )
+    }
+  </ProjectLinks>
+</div>

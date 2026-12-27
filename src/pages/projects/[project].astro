@@ -46,10 +46,7 @@ const posts = await getProjectPosts(project.id);
             )
           }
           <p class="mb-5 text-lg">{description}</p>
-          <ProjectLinks
-            project={project}
-            labelClass="bg-light dark:bg-darkmode-light"
-          />
+          <ProjectLinks project={project} />
           {
             project.body?.trim() && (
               <div class="content mt-10">

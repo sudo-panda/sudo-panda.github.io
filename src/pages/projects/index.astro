@@ -1,23 +1,11 @@
 ---
-import ImageMod from "@/components/ImageMod.astro";
-import ProjectLinks from "@/components/ProjectLinks.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
 import Base from "@/layouts/Base.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
-import { getProjectPosts } from "@/lib/projectPosts";
+import { sortByUpdated } from "@/lib/projectUpdated";
 import PageHeader from "@/partials/PageHeader.astro";
 
-// featured first, then by order
-const sorted = (await getSinglePage("projects")).sort(
-  (a, b) =>
-    Number(b.data.featured) - Number(a.data.featured) ||
-    a.data.order - b.data.order,
-);
-const projects = await Promise.all(
-  sorted.map(async (project) => ({
-    project,
-    posts: await getProjectPosts(project.id),
-  })),
-);
+const projects = await sortByUpdated(await getSinglePage("projects"));
 ---
 
 <Base title="Projects" description="Projects by Baidyanath Kundu">
@@ -31,39 +19,9 @@ const projects = await Promise.all(
       }
       <div class="row">
         {
-          projects.map(({ project, posts }) => (
+          projects.map((project) => (
             <div class="mb-8 md:col-6 lg:col-4">
-              <div class="flex h-full flex-col rounded bg-light p-6 dark:bg-darkmode-light">
-                {project.data.image && (
-                  <ImageMod
-                    class="mb-6 w-full rounded"
-                    src={project.data.image}
-                    alt={project.data.title}
-                    width={445}
-                    height={230}
-                    format="webp"
-                  />
-                )}
-                <h2 class="h4 mb-3">
-                  <a class="hover:underline" href={`/projects/${project.id}`}>
-                    {project.data.title}
-                  </a>
-                </h2>
-                <p class="mb-4 grow">{project.data.description}</p>
-                <ProjectLinks
-                  project={project}
-                  labelClass="bg-body dark:bg-darkmode-body"
-                >
-                  {posts.length > 0 && (
-                    <a
-                      class="ml-auto text-sm hover:underline"
-                      href={`/projects/${project.id}`}
-                    >
-                      {posts.length} {posts.length === 1 ? "post" : "posts"}
-                    </a>
-                  )}
-                </ProjectLinks>
-              </div>
+              <ProjectCard project={project} />
             </div>
           ))
         }

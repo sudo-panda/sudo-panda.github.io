@@ -25,3 +25,11 @@
   --color-darkmode-light: #2f1f28;
   --color-darkmode-border: #543847;
 }
+
+[data-section="tags"] {
+  /* space gray */
+  --color-light: #e9eaed;
+  --color-border: #cdd0d5;
+  --color-darkmode-light: #2a2b2f;
+  --color-darkmode-border: #45474d;
+}

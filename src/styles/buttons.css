@@ -13,3 +13,26 @@
 .btn-outline-primary {
   @apply border-dark text-text-dark hover:bg-dark dark:hover:text-text-dark bg-transparent hover:text-white dark:border-darkmode-primary dark:text-white dark:hover:bg-darkmode-primary;
 }
+
+/* looks like a terminal in both light and dark mode, links to source code */
+.btn-terminal {
+  @apply border-neutral-700 bg-neutral-950 px-2 font-mono text-neutral-100 hover:border-green-400;
+}
+
+.btn-terminal-prompt {
+  @apply text-green-400;
+}
+
+.btn-terminal-cursor {
+  @apply inline-block h-[1.1em] w-[0.55em] bg-neutral-100 align-text-bottom;
+}
+
+.btn-terminal:is(:hover, :focus-visible) .btn-terminal-cursor {
+  @apply motion-safe:animate-[terminal-blink_1s_step-end_infinite];
+}
+
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}

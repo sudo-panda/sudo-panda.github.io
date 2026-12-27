@@ -37,15 +37,15 @@ const projectsCollection = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    tech: z.array(z.string()).default(() => []),
+    tags: z.array(z.string()).default(() => []),
     repo: z.url().optional(),
     // show the README of a GitHub `repo` below the text in this file
     readme: z.boolean().default(true),
     demo: z.url().optional(),
     image: z.string().optional(),
-    featured: z.boolean().default(false),
-    // lower numbers come first
-    order: z.number().default(100),
+    // projects are listed by last update. Only needed without a public GitHub
+    // `repo`, as the date of its last commit is used otherwise
+    updated: z.coerce.date().optional(),
     draft: z.boolean().optional(),
   }),
 });

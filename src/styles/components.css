@@ -193,6 +193,11 @@
   @apply prose-td:relative prose-td:z-10 prose-td:px-3 prose-td:py-[18px] dark:prose-td:text-darkmode-text;
 }
 
+/* collapsed part of a long list, e.g. earlier roles on the resume */
+.content .show-more > summary {
+  @apply my-8 cursor-pointer rounded-lg border border-border bg-light px-5 py-3 font-semibold text-text-dark dark:border-darkmode-border dark:bg-darkmode-light dark:text-darkmode-text-dark;
+}
+
 /* READMEs can contain long commands and URLs, which must wrap on phones */
 .content.readme {
   @apply wrap-break-word;

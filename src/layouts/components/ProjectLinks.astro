@@ -1,50 +1,47 @@
 ---
+import Tag from "@/components/Tag.astro";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
   project: CollectionEntry<"projects">;
-  // background for the tech labels, so they stand out from what is behind them
-  labelClass: string;
+  // put the buttons on the right, as on the project cards
+  alignRight?: boolean;
 }
 
-const { project, labelClass } = Astro.props;
-const { title, tech, repo, demo } = project.data;
+const { project, alignRight = false } = Astro.props;
+const { title, tags, repo, demo } = project.data;
 ---
 
 {
-  tech.length > 0 && (
+  tags.length > 0 && (
     <ul class="mb-4">
-      {tech.map((name) => (
-        <li
-          class:list={[
-            "mr-2 mb-2 inline-block rounded px-2 py-1 text-sm",
-            labelClass,
-          ]}
-        >
-          {name}
+      {tags.map((tag) => (
+        <li class="relative z-10 mr-2 mb-2 inline-block">
+          <Tag tag={tag} />
         </li>
       ))}
     </ul>
   )
 }
-<div class="flex items-center gap-3">
+<div class:list={["flex items-center gap-3", alignRight && "justify-end"]}>
   {
     repo && (
       <a
-        class="btn btn-outline-primary btn-sm"
+        class="btn btn-sm btn-terminal relative z-10"
         href={repo}
         target="_blank"
         rel="noopener"
-        aria-label={`${title} source code`}
+        aria-label={`view code of ${title} on GitHub`}
       >
-        Code
+        <span class="btn-terminal-prompt">$</span> view code
+        <span class="btn-terminal-cursor" />
       </a>
     )
   }
   {
     demo && (
       <a
-        class="btn btn-primary btn-sm"
+        class="btn btn-primary btn-sm relative z-10"
         href={demo}
         target="_blank"
         rel="noopener"

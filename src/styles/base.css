@@ -71,6 +71,16 @@ button {
     display: none !important;
   }
 
+  /* print collapsed parts in full */
+  .show-more > summary {
+    display: none !important;
+  }
+
+  .show-more::details-content {
+    content-visibility: visible !important;
+    block-size: auto !important;
+  }
+
   html,
   body,
   body * {

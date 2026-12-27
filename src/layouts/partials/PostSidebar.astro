@@ -1,5 +1,5 @@
 ---
-import { hashtag } from "@/lib/utils/textConverter";
+import Tag from "@/components/Tag.astro";
 
 interface Props {
   tags: string[];
@@ -17,13 +17,8 @@ const { tags } = Astro.props;
         {
           tags.map((tag) => {
             return (
-              <li class="inline-block">
-                <a
-                  class="m-1 block rounded bg-white px-3 py-1 hover:bg-primary hover:text-white dark:bg-darkmode-body dark:hover:bg-darkmode-primary dark:hover:text-text-dark"
-                  href={`/tags/${tag}`}
-                >
-                  {hashtag(tag)}
-                </a>
+              <li class="m-1 inline-block">
+                <Tag tag={tag} />
               </li>
             );
           })
