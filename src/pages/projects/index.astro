@@ -1,0 +1,31 @@
+---
+import ProjectCard from "@/components/ProjectCard.astro";
+import Base from "@/layouts/Base.astro";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import { sortByUpdated } from "@/lib/projectUpdated";
+import PageHeader from "@/partials/PageHeader.astro";
+
+const projects = await sortByUpdated(await getSinglePage("projects"));
+---
+
+<Base title="Projects" description="Projects by Baidyanath Kundu">
+  <PageHeader title="Projects" />
+  <section class="section">
+    <div class="container">
+      {
+        projects.length === 0 && (
+          <p class="text-center">Projects are coming soon.</p>
+        )
+      }
+      <div class="row">
+        {
+          projects.map((project) => (
+            <div class="mb-8 md:col-6 lg:col-4">
+              <ProjectCard project={project} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

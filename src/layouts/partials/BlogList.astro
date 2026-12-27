@@ -1,0 +1,42 @@
+---
+import PostListItem from "@/components/PostListItem.astro";
+import Pagination from "@/components/Pagination.astro";
+import config from "@/config/config.json";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import { getTaxonomy } from "@/lib/taxonomyParser.astro";
+import { sortByDate } from "@/lib/utils/sortFunctions";
+import PostSidebar from "@/partials/PostSidebar.astro";
+
+const { currentPage = 1 }: { currentPage?: number } = Astro.props;
+const { pagination } = config.settings;
+
+const posts = sortByDate(await getSinglePage("blog"));
+const tags = await getTaxonomy("blog", "tags");
+const totalPages = Math.ceil(posts.length / pagination);
+const currentPosts = posts.slice(
+  (currentPage - 1) * pagination,
+  currentPage * pagination,
+);
+---
+
+<section class="section">
+  <div class="container">
+    {
+      posts.length === 0 ? (
+        <p class="text-center">No posts yet. Check back soon.</p>
+      ) : (
+        <div class="row gx-5 justify-center">
+          <div class="lg:col-8">
+            <ul class="mb-10">
+              {currentPosts.map((post) => (
+                <PostListItem data={post} />
+              ))}
+            </ul>
+            <Pagination currentPage={currentPage} totalPages={totalPages} />
+          </div>
+          {tags.length > 0 && <PostSidebar tags={tags} />}
+        </div>
+      )
+    }
+  </div>
+</section>

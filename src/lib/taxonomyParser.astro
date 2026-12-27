@@ -1,33 +1,25 @@
 ---
 import { getSinglePage } from "@/lib/contentParser.astro";
 import { slugify } from "@/lib/utils/textConverter";
+import type { CollectionKey } from "astro:content";
 
-// get taxonomy from frontmatter
-export const getTaxonomy = async (collection: any, name: string) => {
-  const singlePages = await getSinglePage(collection);
-  const taxonomyPages = singlePages.map((page: any) => page.data[name]);
-  let taxonomies: string[] = [];
-  for (let i = 0; i < taxonomyPages.length; i++) {
-    const categoryArray = taxonomyPages[i];
-    for (let j = 0; j < categoryArray.length; j++) {
-      taxonomies.push(slugify(categoryArray[j]));
-    }
-  }
-  const taxonomy = [...new Set(taxonomies)];
-  return taxonomy;
+// get all taxonomies from the frontmatter of one or more collections
+export const getAllTaxonomy = async (
+  collections: CollectionKey | CollectionKey[],
+  name: string,
+): Promise<string[]> => {
+  const pages = await Promise.all(
+    [collections].flat().map((collection) => getSinglePage(collection)),
+  );
+  return pages
+    .flat()
+    .flatMap((page) => (page.data as any)[name] ?? [])
+    .map((value: string) => slugify(value));
 };
 
-// get all taxonomies from frontmatter
-export const getAllTaxonomy = async (collection: any, name: string) => {
-  const singlePages = await getSinglePage(collection);
-  const taxonomyPages = singlePages.map((page: any) => page.data[name]);
-  let taxonomies: string[] = [];
-  for (let i = 0; i < taxonomyPages.length; i++) {
-    const categoryArray = taxonomyPages[i];
-    for (let j = 0; j < categoryArray.length; j++) {
-      taxonomies.push(slugify(categoryArray[j]));
-    }
-  }
-  return taxonomies;
-};
+// the same, without duplicates
+export const getTaxonomy = async (
+  collections: CollectionKey | CollectionKey[],
+  name: string,
+) => [...new Set(await getAllTaxonomy(collections, name))];
 ---

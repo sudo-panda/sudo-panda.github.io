@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Disallow: /api/*
+Sitemap: https://sudo-panda.github.io/sitemap-index.xml

@@ -1,0 +1,24 @@
+---
+import config from "@/config/config.json";
+import Base from "@/layouts/Base.astro";
+import { getListPage, getSinglePage } from "@/lib/contentParser.astro";
+import BlogList from "@/partials/BlogList.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+
+// page 1 is the homepage, so these start at 2
+export async function getStaticPaths() {
+  const posts = await getSinglePage("blog");
+  const totalPages = Math.ceil(posts.length / config.settings.pagination);
+  return Array.from({ length: Math.max(totalPages - 1, 0) }, (_, i) => ({
+    params: { slug: String(i + 2) },
+  }));
+}
+
+const { slug } = Astro.params;
+const { description, image } = (await getListPage("blog", "-index")).data;
+---
+
+<Base title={`Blog - page ${slug}`} image={image} description={description}>
+  <PageHeader title="Blog" />
+  <BlogList currentPage={Number(slug)} />
+</Base>

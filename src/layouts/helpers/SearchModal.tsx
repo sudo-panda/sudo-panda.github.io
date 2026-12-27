@@ -1,6 +1,7 @@
 import searchData from "../../../.json/search.json";
+import { hashtag } from "@/lib/utils/textConverter";
 import React, { useEffect, useState } from "react";
-import SearchResult, { type ISearchItem } from "./SearchResult";
+import SearchResult, { escapeRegExp, type ISearchItem } from "./SearchResult";
 
 const SearchModal = () => {
   const [searchString, setSearchString] = useState("");
@@ -12,7 +13,7 @@ const SearchModal = () => {
 
   // generate search result
   const doSearch = (searchData: ISearchItem[]) => {
-    const regex = new RegExp(`${searchString}`, "gi");
+    const regex = new RegExp(escapeRegExp(searchString), "gi");
     if (searchString === "") {
       return [];
     } else {
@@ -21,17 +22,14 @@ const SearchModal = () => {
         const description = item.frontmatter.description
           ?.toLowerCase()
           .match(regex);
-        const categories = item.frontmatter.categories
-          ?.join(" ")
-          .toLowerCase()
-          .match(regex);
         const tags = item.frontmatter.tags
-          ?.join(" ")
+          ?.map((tag) => `${tag} ${hashtag(tag)}`)
+          .join(" ")
           .toLowerCase()
           .match(regex);
         const content = item.content.toLowerCase().match(regex);
 
-        if (title || content || description || categories || tags) {
+        if (title || content || description || tags) {
           return item;
         }
       });

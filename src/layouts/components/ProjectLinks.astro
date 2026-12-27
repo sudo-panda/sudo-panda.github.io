@@ -1,0 +1,55 @@
+---
+import Tag from "@/components/Tag.astro";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  // put the buttons on the right, as on the project cards
+  alignRight?: boolean;
+}
+
+const { project, alignRight = false } = Astro.props;
+const { title, tags, repo, demo } = project.data;
+---
+
+{
+  tags.length > 0 && (
+    <ul class="mb-4">
+      {tags.map((tag) => (
+        <li class="relative z-10 mr-2 mb-2 inline-block">
+          <Tag tag={tag} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+<div class:list={["flex items-center gap-3", alignRight && "justify-end"]}>
+  {
+    repo && (
+      <a
+        class="btn btn-sm btn-terminal relative z-10"
+        href={repo}
+        target="_blank"
+        rel="noopener"
+        aria-label={`view code of ${title} on GitHub`}
+      >
+        <span class="btn-terminal-prompt">$</span> view code
+        <span class="btn-terminal-cursor" />
+      </a>
+    )
+  }
+  {
+    demo && (
+      <a
+        class="btn btn-primary btn-sm relative z-10"
+        href={demo}
+        target="_blank"
+        rel="noopener"
+        aria-label={`${title} demo`}
+      >
+        Demo
+      </a>
+    )
+  }
+  <slot />
+</div>

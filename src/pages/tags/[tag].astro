@@ -1,15 +1,17 @@
 ---
-import BlogCard from "@/components/BlogCard.astro";
+import PostListItem from "@/components/PostListItem.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
 import Base from "@/layouts/Base.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
+import { sortByUpdated } from "@/lib/projectUpdated";
 import { getTaxonomy } from "@/lib/taxonomyParser.astro";
 import { sortByDate } from "@/lib/utils/sortFunctions";
 import taxonomyFilter from "@/lib/utils/taxonomyFilter";
+import { hashtag } from "@/lib/utils/textConverter";
 import PageHeader from "@/partials/PageHeader.astro";
 
 export async function getStaticPaths() {
-  const BLOG_FOLDER = "blog";
-  const tags = await getTaxonomy(BLOG_FOLDER, "tags");
+  const tags = await getTaxonomy(["blog", "projects"], "tags");
 
   return tags.map((tag) => {
     return {
@@ -20,26 +22,45 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.params;
 
-// get posts by tag
-const BLOG_FOLDER = "blog";
-const posts = await getSinglePage(BLOG_FOLDER);
-const filterByTags = taxonomyFilter(posts, "tags", tag!);
-const sortedPosts = sortByDate(filterByTags);
+// projects and posts with this tag
+const projects = await sortByUpdated(
+  taxonomyFilter(await getSinglePage("projects"), "tags", tag!),
+);
+const posts = sortByDate(
+  taxonomyFilter(await getSinglePage("blog"), "tags", tag!),
+);
 ---
 
-<Base title={tag}>
-  <PageHeader title={tag} />
-  <div class="section-sm pb-0">
-    <div class="container">
-      <div class="row">
-        {
-          sortedPosts.map((post) => (
-            <div class="mb-14 md:col-6 lg:col-4">
-              <BlogCard data={post} />
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </div>
+<Base title={hashtag(tag!)}>
+  <PageHeader title={hashtag(tag!)} />
+  {
+    projects.length > 0 && (
+      <section class="section-sm pb-0">
+        <div class="container">
+          <h2 class="h3 mb-8">Projects</h2>
+          <div class="row">
+            {projects.map((project) => (
+              <div class="mb-8 md:col-6 lg:col-4">
+                <ProjectCard project={project} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+  {
+    posts.length > 0 && (
+      <section class="section-sm pb-0">
+        <div class="container">
+          <h2 class="h3 mb-8">Posts</h2>
+          <ul>
+            {posts.map((post) => (
+              <PostListItem data={post} />
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 </Base>

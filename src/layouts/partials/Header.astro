@@ -1,8 +1,8 @@
 ---
-import Logo from "@/components/Logo.astro";
 import ThemeSwitcher from "@/components/ThemeSwitcher.astro";
 import config from "@/config/config.json";
 import menu from "@/config/menu.json";
+import { getSinglePage } from "@/lib/contentParser.astro";
 import { IoSearch } from "react-icons/io5";
 
 export interface ChildNavigationLink {
@@ -17,16 +17,30 @@ export interface NavigationLink {
   children?: ChildNavigationLink[];
 }
 
-const { main }: { main: NavigationLink[] } = menu;
+// Resume and About come from src/content/pages. Hide links to pages that are
+// missing or still drafts there, since they are not built.
+const contentPages = ["/resume", "/about"];
+const published = (await getSinglePage("pages")).map(({ id }) => `/${id}`);
+const main = (menu.main as NavigationLink[]).filter(
+  ({ url }) => !contentPages.includes(url) || published.includes(url),
+);
 const { navigation_button, settings } = config;
 const { pathname } = Astro.url;
 ---
 
 <header class={`header z-30 ${settings.sticky_header && "sticky top-0"}`}>
-  <nav class="navbar container">
+  <nav class="navbar container px-6 lg:px-12">
     <!-- logo -->
-    <div class="order-0">
-      <Logo />
+    <div class="order-0 lg:flex-1">
+      <a href="/" class="navbar-brand block w-fit">
+        <img
+          src={config.site.favicon}
+          alt={config.site.logo_text}
+          width="40"
+          height="40"
+          class="h-10 w-10"
+        />
+      </a>
     </div>
     <!-- navbar toggler -->
     <input id="nav-toggle" type="checkbox" class="hidden" />
@@ -127,7 +141,9 @@ const { pathname } = Astro.url;
         )
       }
     </ul>
-    <div class="order-1 ml-auto flex items-center md:order-2 lg:ml-0">
+    <div
+      class="order-1 ml-auto flex items-center md:order-2 lg:ml-0 lg:flex-1 lg:justify-end"
+    >
       {
         settings.search && (
           <button
@@ -139,7 +155,7 @@ const { pathname } = Astro.url;
           </button>
         )
       }
-      <ThemeSwitcher className="mr-5" />
+      <ThemeSwitcher className="mr-5 lg:mr-0" />
       {
         navigation_button.enable && (
           <a

@@ -1,0 +1,19 @@
+---
+import { hashtag, slugify } from "@/lib/utils/textConverter";
+
+interface Props {
+  tag: string;
+  // number of posts and projects with this tag
+  count?: number;
+}
+
+const { tag, count } = Astro.props;
+---
+
+<a
+  class="inline-block rounded border border-border bg-body px-2 py-1 text-sm hover:border-primary hover:bg-primary hover:text-white dark:border-darkmode-border dark:bg-darkmode-body dark:hover:border-darkmode-primary dark:hover:bg-darkmode-primary dark:hover:text-text-dark"
+  href={`/tags/${slugify(tag)}`}
+>
+  {hashtag(tag)}
+  {count !== undefined && <span class="ml-1 opacity-70">{count}</span>}
+</a>
