@@ -12,7 +12,7 @@ Many machine learning kernels are written in Triton, which has no upstream suppo
 
 **What works:** the vLLM inference engine can serve a small language model, Qwen3-0.6B, on a Mac. Its own Triton attention kernel and 10 other Triton kernels are compiled by AppleGPU, and PyTorch handles the rest. The output is checked against Hugging Face Transformers.
 
-**How fast it is:** on an M4, it currently reaches 72–82% of the output speed of vllm-metal, which uses kernels written by hand for Apple GPUs. Closing that gap is ongoing work.
+**How fast it is:** on an M4, it currently reaches 75–86% of the output speed of vllm-metal's PyTorch backend, which uses kernels written by hand for Apple GPUs. Closing that gap is ongoing work.
 
 **What I found interesting:** Apple GPUs can multiply 8×8 matrices directly, but Apple doesn't document which thread holds which element. The compiler has to know, so I measured it on the GPU.
 
