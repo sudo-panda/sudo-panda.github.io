@@ -1,8 +1,20 @@
-# sudo-panda.github.io
+<img src="public/images/favicon.svg" alt="" width="64" height="64">
 
-Personal blog and portfolio, built with [Astro](https://astro.build) and Tailwind CSS.
+# Baidyanath Kundu
 
-## Commands
+I'm a software engineer working on compilers, systems and machine learning. This is the source of my blog and portfolio.
+
+**Visit the site: [sudo-panda.github.io](https://sudo-panda.github.io)**
+
+- [Blog](https://sudo-panda.github.io)
+- [Projects](https://sudo-panda.github.io/projects)
+- [Resume](https://sudo-panda.github.io/resume)
+
+## Working on the site
+
+Built with [Astro](https://astro.build) and Tailwind CSS.
+
+### Commands
 
 | Command | What it does |
 |---|---|
@@ -11,7 +23,7 @@ Personal blog and portfolio, built with [Astro](https://astro.build) and Tailwin
 | `pnpm build` | Production build in `dist/`, without drafts |
 | `pnpm check` | Type check |
 
-## Where things live
+### Where things live
 
 | Content | Location |
 |---|---|
@@ -36,6 +48,10 @@ Projects are listed by last update, using the date of the last commit in `repo`.
 
 After changing `repo` or `readme`, restart `pnpm dev` to see the result.
 
+### Deployment
+
 Pushing to `main` deploys the site through GitHub Actions. It is also rebuilt once a day, which picks up README changes and publishes posts whose date has arrived.
+
+## Credits
 
 Based on the MIT-licensed [Astroplate](https://github.com/zeon-studio/astroplate) template.
