@@ -228,7 +228,7 @@
 }
 
 .about-intro img {
-  @apply m-0 w-48 shrink-0 rounded-2xl border-4 border-border md:w-60 dark:border-darkmode-border;
+  @apply m-0 w-48 shrink-0 rounded-full border-4 border-border md:w-60 dark:border-darkmode-border;
 }
 
 .about-intro p:first-child {
