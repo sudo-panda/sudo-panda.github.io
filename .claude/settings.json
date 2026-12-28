@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git branch -d *)"
+    ],
+    "deny": [
+      "Bash(git branch -D *)",
+      "Bash(git branch * -D *)",
+      "Bash(git branch * -D)",
+      "Bash(git branch --delete *)",
+      "Bash(git branch * --delete *)",
+      "Bash(git branch * --delete)",
+      "Bash(git branch -d -f *)",
+      "Bash(git branch -d --force *)",
+      "Bash(git branch -df *)",
+      "Bash(git branch -fd *)",
+      "Bash(git branch -f -d *)",
+      "Bash(git branch --force -d *)",
+      "Bash(git branch -d * -f)",
+      "Bash(git branch -d * --force)",
+      "Bash(git push --delete *)",
+      "Bash(git push -d *)",
+      "Bash(git push * --delete *)",
+      "Bash(git push * --delete)",
+      "Bash(git push * -d *)",
+      "Bash(git push * -d)",
+      "Bash(git push --mirror *)",
+      "Bash(git push * --mirror *)",
+      "Bash(git push --prune *)",
+      "Bash(git push * --prune *)",
+      "Bash(git update-ref -d *)"
+    ]
+  }
+}
