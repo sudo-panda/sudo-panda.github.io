@@ -13,23 +13,25 @@
       "text_color": {
         "text": "#444444",
         "text_dark": "#040404",
-        "text_light": "#666666"
+        "text_light": "#666666",
+        "link": "#6d3fc4"
       }
     },
     "darkmode": {
       "theme_color": {
         "primary": "#fff",
-        "body": "#1c1c1c",
-        "border": "#473a5c",
-        "light": "#282133",
-        "muted": "#262626",
-        "muted_border": "#3e3e3e",
+        "body": "#121218",
+        "border": "#57409a",
+        "light": "#2a1c4d",
+        "muted": "#1b1b25",
+        "muted_border": "#32323f",
         "dark": "#fff"
       },
       "text_color": {
-        "text": "#B4AFB6",
-        "text_dark": "#fff",
-        "text_light": "#B4AFB6"
+        "text": "#cbc9d6",
+        "text_dark": "#f5f3fb",
+        "text_light": "#a3a0b3",
+        "link": "#c9b0ff"
       }
     }
   },

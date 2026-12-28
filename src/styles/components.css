@@ -158,7 +158,7 @@
 }
 
 .dark .astro-code {
-  background-color: var(--shiki-dark-bg) !important;
+  background-color: var(--color-darkmode-muted) !important;
 }
 
 .dark .astro-code,
@@ -166,6 +166,16 @@
   color: var(--shiki-dark) !important;
   font-style: var(--shiki-dark-font-style, inherit);
   font-weight: var(--shiki-dark-font-weight, inherit);
+}
+
+/* text links: section colour, with a faint underline that fills in on hover */
+.link,
+.content a:not(.btn) {
+  @apply text-link decoration-link/40 dark:text-darkmode-link dark:decoration-darkmode-link/40 font-medium underline decoration-1 underline-offset-4 transition-colors hover:decoration-current dark:hover:decoration-current;
+}
+
+.content a:not(.btn) :is(code, strong) {
+  color: inherit;
 }
 
 /* content style */
@@ -177,7 +187,7 @@
   @apply prose-h2:text-h2-sm md:prose-h2:text-h2;
   @apply prose-h3:text-h3-sm md:prose-h3:text-h3;
   @apply prose-p:text-base prose-p:text-text dark:prose-p:text-darkmode-text;
-  @apply prose-a:text-text prose-a:[&.btn]:no-underline  dark:prose-a:text-darkmode-text;
+  @apply prose-a:[&.btn]:no-underline;
   @apply prose-img:max-w-full prose-img:rounded;
   @apply prose-strong:text-text-dark dark:prose-strong:text-darkmode-text;
   @apply prose-hr:border-border dark:prose-hr:border-darkmode-border;

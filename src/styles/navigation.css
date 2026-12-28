@@ -19,7 +19,27 @@
 }
 
 .nav-link {
-  @apply text-text-dark hover:text-primary dark:text-darkmode-text-dark dark:hover:text-darkmode-primary block p-3 cursor-pointer font-semibold transition lg:px-2 lg:py-3;
+  @apply text-text-dark dark:text-darkmode-text-dark block p-3 cursor-pointer font-semibold lg:px-2 lg:py-3;
+  /* tight glow in the section colour on hover */
+  --nav-glow: color-mix(in srgb, var(--color-link) 28%, transparent);
+  transition: text-shadow 200ms ease;
+
+  @variant dark {
+    /* the link colour is a pastel, which looks grey when blurred, so deepen it */
+    --nav-glow: oklch(from var(--color-darkmode-link) 0.68 calc(c * 1.8) h / 65%);
+  }
+
+  @variant hover {
+    text-shadow:
+      0 0 6px var(--nav-glow),
+      0 0 12px var(--nav-glow);
+  }
+
+  @variant focus-visible {
+    text-shadow:
+      0 0 6px var(--nav-glow),
+      0 0 12px var(--nav-glow);
+  }
 }
 
 .nav-dropdown {
