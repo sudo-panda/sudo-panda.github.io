@@ -16,18 +16,20 @@
   --color-text: #444444;
   --color-text-dark: #040404;
   --color-text-light: #666666;
+  --color-link: #6d3fc4;
 
   /* === Darkmode Colors === */
   --color-darkmode-primary: #fff;
-  --color-darkmode-body: #1c1c1c;
-  --color-darkmode-border: #473a5c;
-  --color-darkmode-light: #282133;
-  --color-darkmode-muted: #262626;
-  --color-darkmode-muted-border: #3e3e3e;
+  --color-darkmode-body: #121218;
+  --color-darkmode-border: #57409a;
+  --color-darkmode-light: #2a1c4d;
+  --color-darkmode-muted: #1b1b25;
+  --color-darkmode-muted-border: #32323f;
   --color-darkmode-dark: #fff;
-  --color-darkmode-text: #B4AFB6;
-  --color-darkmode-text-dark: #fff;
-  --color-darkmode-text-light: #B4AFB6;
+  --color-darkmode-text: #cbc9d6;
+  --color-darkmode-text-dark: #f5f3fb;
+  --color-darkmode-text-light: #a3a0b3;
+  --color-darkmode-link: #c9b0ff;
 
   /* === Font Families === */
   --font-primary: Figtree, sans-serif;

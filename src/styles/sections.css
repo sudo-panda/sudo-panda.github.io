@@ -1,35 +1,41 @@
 /*
- * Section colours for boxes and lines.
+ * Section colours for boxes, lines and links.
  * Blog (purple) is the site default and is set in src/config/theme.json.
  */
 [data-section="resume"] {
   /* green */
   --color-light: #eaf6ec;
   --color-border: #d3e8d7;
-  --color-darkmode-light: #1f2b23;
-  --color-darkmode-border: #34483a;
+  --color-link: #1f7a3d;
+  --color-darkmode-light: #0f3324;
+  --color-darkmode-border: #1f6b4a;
+  --color-darkmode-link: #7ee2ac;
 }
 
 [data-section="projects"] {
   /* blue */
   --color-light: #e8f1fc;
   --color-border: #cbdef5;
-  --color-darkmode-light: #1d2733;
-  --color-darkmode-border: #33465c;
+  --color-link: #1f62b5;
+  --color-darkmode-light: #102c52;
+  --color-darkmode-border: #265a9e;
+  --color-darkmode-link: #8fc2ff;
 }
 
 [data-section="about"] {
   /* plum */
   --color-light: #f4e7ee;
   --color-border: #e0c4d3;
-  --color-darkmode-light: #2f1f28;
-  --color-darkmode-border: #543847;
+  --color-link: #9a3a6c;
+  --color-darkmode-light: #421a33;
+  --color-darkmode-border: #86386a;
+  --color-darkmode-link: #ff9fd0;
 }
 
 [data-section="tags"] {
   /* space gray */
   --color-light: #e9eaed;
   --color-border: #cdd0d5;
-  --color-darkmode-light: #2a2b2f;
-  --color-darkmode-border: #45474d;
+  --color-darkmode-light: #1f2128;
+  --color-darkmode-border: #3b3e49;
 }
