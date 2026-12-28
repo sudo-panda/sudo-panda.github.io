@@ -42,7 +42,7 @@ The next part of the pipeline is going from whole tiles to what each thread does
 
 I could have printed Metal straight from Triton's IR and skipped the dialect, and I'll get to why I didn't. I also wanted to learn MLIR properly, and building a dialect from scratch is a good way to do that.
 
-I ran Claude Code like a small team, with parallel agents, a full test run on every step, and a separate bug review before anything reached me. In nine days that got 86 steps in, with 18 bugs caught that the tests had missed. The design decisions and the final review were mine. More on that in [another post](/blog/86-steps-with-claude-code).
+I ran Claude Code like a small team, with parallel agents, a full test run on every step, and a separate bug review before anything reached me. In nine days that got 86 steps in, with 18 bugs caught that the tests had missed. The design decisions and the final review were mine. Read about it in [this post](/blog/86-steps-with-claude-code).
 
 ## Where the time goes
 
