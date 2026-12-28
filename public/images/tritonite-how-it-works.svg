@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 782" width="760" height="782" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">How Tritonite compiles a Triton kernel for an Apple GPU</title>
+  <desc id="desc">A Triton kernel, for example vLLM's attention, becomes TTIR. Triton's shared layout passes, plus Tritonite's own matmul layout pass, turn it into TTGIR, where each tile has a layout. Tritonite's plugin lowers the tiles to what each thread does, in the applegpu dialect, which adds what MLIR lacks for Apple GPUs, such as simdgroup_matrix, next to MLIR's own dialects. It then prints that as Metal source. PyTorch compiles and runs the source in the same queue and on the same buffers as the rest of the model. Tritonite's Python package picks the passes and launches the kernel.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .fe { fill: #fbefff; stroke: #8250df; stroke-width: 1.5; }
+    .opt { fill: #ddf4ff; stroke: #0969da; stroke-width: 3; }
+    .tr { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.5; }
+    .mtl { stroke: #bc4c00; stroke-width: 1.5; }
+    .key { fill: #d0d7de; stroke: #57606a; }
+    .open { fill: #ffffff; }
+    .label { fill: #1f2328; font-size: 16px; font-weight: 600; }
+    .note { fill: #59636e; font-size: 14px; }
+    .ir { fill: #1f2328; font-size: 13px; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .edge { stroke: #57606a; stroke-width: 1.6; fill: none; }
+    .head { fill: #57606a; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .fe { fill: #231a38; stroke: #ab7df8; }
+      .opt { fill: #0f2744; stroke: #4493f8; }
+      .tr { fill: #0f2a1a; stroke: #3fb950; }
+      .mtl { stroke: #db6d28; }
+      .key { fill: #30363d; stroke: #8b949e; }
+      .open { fill: #0d1117; }
+      .label, .ir { fill: #e6edf3; }
+      .note { fill: #9198a1; }
+      .edge { stroke: #8b949e; }
+      .head { fill: #8b949e; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="760" height="782" rx="8"/>
+  <rect class="open fe" x="190" y="20" width="550" height="58" rx="8"/>
+  <text class="label" x="465" y="44" text-anchor="middle">Triton kernel</text>
+  <text class="note" x="465" y="64" text-anchor="middle">for example vLLM's attention, unchanged</text>
+  <path class="edge" d="M465,78 L465,122" marker-end="url(#arrow)"/>
+  <text x="481" y="105"><tspan class="ir">TTIR</tspan><tspan class="note" dx="8">operations on whole tiles</tspan></text>
+  <rect class="open fe" x="190" y="126" width="550" height="136" rx="8"/>
+  <text class="label" x="465" y="150" text-anchor="middle">Triton's shared layout passes</text>
+  <text class="note" x="465" y="170" text-anchor="middle">decide which thread holds which elements</text>
+  <rect class="fe" x="215" y="184" width="500" height="62" rx="8"/>
+  <text class="label" x="465" y="208" text-anchor="middle">+ matmul layout</text>
+  <text class="note" x="465" y="230" text-anchor="middle">cuts the tile into 8x8 blocks for simdgroup_matrix</text>
+  <path class="edge" d="M465,262 L465,306" marker-end="url(#arrow)"/>
+  <text x="481" y="289"><tspan class="ir">TTGIR</tspan><tspan class="note" dx="8">tiles, each with a layout</tspan></text>
+  <rect class="fe" x="190" y="310" width="550" height="78" rx="8"/>
+  <text class="label" x="465" y="334" text-anchor="middle">Tiles to threads</text>
+  <text class="note" x="465" y="355" text-anchor="middle">a load becomes loads of the elements that one thread holds,</text>
+  <text class="note" x="465" y="374" text-anchor="middle">a matmul becomes a chain of 8x8 multiplies</text>
+  <path class="edge" d="M465,388 L465,418" marker-end="url(#arrow)"/>
+  <rect class="opt" x="190" y="422" width="550" height="98" rx="8"/>
+  <text class="label" x="465" y="447" text-anchor="middle">applegpu dialect</text>
+  <text class="note" x="465" y="468" text-anchor="middle">what each thread does, in MLIR</text>
+  <text class="note" x="465" y="488" text-anchor="middle">adds what MLIR lacks for Apple GPUs, like simdgroup_matrix,</text>
+  <text class="note" x="465" y="507" text-anchor="middle">next to MLIR's own loops and arithmetic</text>
+  <path class="edge" d="M465,520 L465,550" marker-end="url(#arrow)"/>
+  <rect class="tr" x="190" y="554" width="550" height="58" rx="8"/>
+  <text class="label" x="465" y="578" text-anchor="middle">Metal output</text>
+  <text class="note" x="465" y="598" text-anchor="middle">only prints, every decision is already made</text>
+  <path class="edge" d="M465,612 L465,656" marker-end="url(#arrow)"/>
+  <text x="481" y="639"><tspan class="ir">Metal source</tspan><tspan class="note" dx="8"></tspan></text>
+  <rect class="open mtl" x="190" y="660" width="550" height="58" rx="8"/>
+  <text class="label" x="465" y="684" text-anchor="middle">PyTorch compiles and runs it</text>
+  <text class="note" x="465" y="704" text-anchor="middle">same queue and same buffers as the rest of the model</text>
+  <rect class="fe" x="20" y="126" width="130" height="592" rx="8"/>
+  <text class="label" x="85" y="380" text-anchor="middle">Tritonite</text>
+  <text class="note" x="85" y="400" text-anchor="middle">Python package</text>
+  <text class="note" x="85" y="430" text-anchor="middle">picks the passes</text>
+  <text class="note" x="85" y="448" text-anchor="middle">and launches</text>
+  <text class="note" x="85" y="466" text-anchor="middle">the kernel</text>
+  <path class="edge" d="M150,155 L186,155" marker-end="url(#arrow)"/>
+  <path class="edge" d="M150,349 L186,349" marker-end="url(#arrow)"/>
+  <path class="edge" d="M150,583 L186,583" marker-end="url(#arrow)"/>
+  <path class="edge" d="M150,689 L186,689" marker-end="url(#arrow)"/>
+  <rect class="key" x="190" y="744" width="26" height="18" rx="8"/>
+  <text class="note" x="224" y="758" text-anchor="start">Filled: Tritonite and its C++ plugin</text>
+  <rect class="open key" x="470" y="744" width="26" height="18" rx="8"/>
+  <text class="note" x="504" y="758" text-anchor="start">Outline: Triton, vLLM and PyTorch</text>
+</svg>
